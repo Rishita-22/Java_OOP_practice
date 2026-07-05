@@ -1,0 +1,1158 @@
+this 
+this()
+this(args)
+super
+super()
+super(args)
+
+
+
+this and super keyword not working directly inside static method
+
+class A
+{
+    int x=10;
+    int y=20;
+    static void show()
+    {
+       // System.out.println(this); error
+       // System.out.println(super);  error
+    }
+	public static void main(String arg[])
+	{
+	  A ob=new A();
+      A.show();
+	}
+}
+
+
+how to acess ob refrence variable data inside show method
+passing object refence in argument.
+
+
+class A
+{
+    int x=10;
+    int y=20;
+   void show()
+    {
+       System.out.println(ob.x); 
+       System.out.println(ob.y); 
+    }
+	public static void main(String arg[])
+	{
+	  A ob=new A();
+      show(ob);
+	}
+}
+
+
+o/p:
+10 20
+
+
+
+static and non static block variable  in inheritance
+____________________________________________________
+
+class A
+{
+	static int x;
+	int y;
+	{
+       System.out.println("non static block A "+y);
+	}
+	static
+	{
+	    System.out.println("static block A "+x);
+	}
+	A()
+	{
+	    System.out.println("A constructor ");
+	}
+}
+class B extends A
+{
+	static int p;
+	int q;
+	{
+       System.out.println("non static block B "+q);
+	}
+	static
+	{
+	    System.out.println("static block B "+p);
+	}
+	B()
+	{
+	    System.out.println("B constructor ");
+	}
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	     B ob=new B();
+	}
+}
+
+
+
+o/p:
+static block A 0
+static block B 0
+non static block A 0
+A constructor
+non static block B 0
+B constructor
+
+Java Execution Flow
+When JVM loads class Test, it loads B since it is referenced inside main().
+
+Since B extends A, JVM will load A first, then B.
+
+With the correction, here is the execution sequence:
+
+Step-by-step execution:
+Class A is loaded:
+
+static block A 0 → x is 0 by default
+
+Class B is loaded:
+
+static block B 0 → p is 0 by default
+
+Now object of B is created → new B()
+
+Class A's constructor must run before B's
+
+Memory allocated for object of B
+
+Non-static block of A runs: non static block A 0 (y is 0 by default)
+
+Constructor of A runs: A constructor
+
+Now back to class B:
+
+Non-static block of B runs: non static block B 0 (q is 0 by default)
+
+Constructor of B runs: B constructor
+
+
+
+
+class A
+{
+	static int x;
+	int y;
+	{
+       System.out.println("non static block A "+y);
+	}
+	static
+	{
+	    System.out.println("static block A "+x);
+	}
+	A()
+	{
+	    System.out.println("A constructor ");
+	}
+}
+class B extends A
+{
+	static int p;
+	int q;
+	{
+       System.out.println("non static block B "+q);
+	}
+	static
+	{
+	    System.out.println("static block B "+p);
+	}
+	B()
+	{
+	    System.out.println("B constructor ");
+	}
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	     B ob=new B();
+	     B obj=new B();
+	}
+}
+
+
+o/p:
+static block A 0
+static block B 0
+non static block A 0
+A constructor
+non static block B 0
+B constructor
+non static block A 0
+A constructor
+non static block B 0
+B constructor
+
+
+private data 
+__________________
+class A
+{
+
+	private int x;  //
+	int y;  //   default
+	protected int z;
+}
+class B extends A
+{
+	void show()
+	{
+		 // System.out.println(x);  error
+		  System.out.println(y);
+		  System.out.println(z);
+	}
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	     B ob=new B();
+	     ob.show();
+	}
+}
+
+
+
+
+
+
+
+
+private data and method not inheritance 
+that acess only own class 
+
+
+
+class A
+{
+
+	private int x;  //
+	int y;  //   default
+	protected int z;
+	private void disp()
+	{
+         System.out.println(x);
+	}
+	void look()
+	{
+		 disp();
+	}
+}
+class B extends A
+{
+	void show()
+	{
+		 // System.out.println(x);
+		  //disp(); error
+		look();
+		  System.out.println(y);
+		  System.out.println(z);
+	}
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	     B ob=new B();
+	     ob.show();
+	}
+}
+
+o/p:
+0
+0
+0
+
+polymorphism
+_______________
+
+
+Polymorphism in Java means "many forms." It allows one interface to be used for a general class of actions. It is one of the four pillars of Object-Oriented Programming (OOP):
+
+Encapsulation
+
+Inheritance
+
+Polymorphism
+
+Abstraction
+
+
+
+There are two types of polymorphism:
+
+Type	           Also Called	                Resolved At
+1. Compile-time	     Method Overloading	        Compile time         static /early
+2. Run-time	Method       Overriding	              Runtime (JVM)      dynmic/late
+
+
+class MathOperation {
+    void add(int a, int b) {
+        System.out.println("Sum = " + (a + b));
+    }
+    
+    void add(double a, double b) {
+        System.out.println("Sum = " + (a + b));
+    }
+    
+    void add(int a, int b, int c) {
+        System.out.println("Sum = " + (a + b + c));
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        MathOperation obj = new MathOperation();
+        obj.add(10, 20);         // int, int
+        obj.add(10.5, 20.5);     // double, double
+        obj.add(1, 2, 3);        // int, int, int
+    }
+}
+
+
+
+class Shape
+{
+	void area(int L,int B)
+	{
+		System.out.println("Area of rectangle="+(L*B));
+	}
+	void area(int s)
+	{
+		System.out.println("Area of square="+(s*s));
+	}
+	void area(double r)
+	{
+		System.out.println("Area of circle="+(3.14*r*r));
+	}
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+		Shape ob=new Shape();
+		ob.area(4,3);
+		ob.area(5);
+		ob.area(2.0);
+	}
+}
+
+
+
+
+
+polymorphism
+________
+
+poly  			many
+
+morphism       forms
+
+2+3    5
+"2"+"3"  23
+
+println(10);
+println(2.5);
+println("hi");
+
+
+
+
+compile time // early binding //static binding //  overloading
+______________________
+method having same name differnt signature.
+
+signature consist of  methodname  with  argument,type and order.
+
+returntype is not part of overloading.
+
+only one class requried.
+
+same name same signature not allow
+
+class Arith
+{
+	void add()
+	{
+	  int a=2,b=3,s;
+	  s=a+b;
+	  System.out.println("sum="+s);
+	}
+	void add(int x,int y)// 2 argument
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	int add(int p,int q,int r) // 3 argment
+	{
+	  return p+q+r;
+	}
+	void add(double x,double y) //type
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	void add(double x,int y) //order
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	void add(int x,double y)//order
+	{
+	  System.out.println("sum="+(x+y));
+	}
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	   ar.add(10,20);
+	   ar.add(2.5,3);
+	}
+}
+
+
+Test.java
+
+javac Test.java  (compile time)
+
+java Test
+
+sum=30
+sum=5.5
+
+
+if we write any modifier  (static public private protected final synchronized  
+there is no effect in overloading.
+
+class Arith
+{
+	static void add()
+	{
+	  int a=2,b=3,s;
+	  s=a+b;
+	  System.out.println("sum="+s);
+	}
+	final void add(int x,int y)
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	synchronized int add(int p,int q,int r)
+	{
+	  return p+q+r;
+	}
+	private void add(double x,double y)
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	public void add(double x,int y)
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	void add(int x,double y)
+	{
+	  System.out.println("sum="+(x+y));
+	}
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	   ar.add(10,20);
+	   ar.add(2.5,3);
+	  
+	}
+}
+sum=30
+sum=5.5
+
+
+
+
+class Arith
+{
+	
+	public void add(double x,int y)
+	{
+	  System.out.println("sum="+(x+y));
+	}
+	void add(int x,double y)
+	{
+	  System.out.println("sum="+(x+y));
+	}
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  // ar.add(10,20); erorr  to add is ambiguou
+	   ar.add(10,2.5);
+	}
+}
+o/p:
+
+
+var arg method 
+________
+class Arith
+{
+	void show(int ...x)
+	{
+	  System.out.println("var arg method ");
+	}
+   
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  ar.show(10);
+	  ar.show(10,20);
+	  ar.show(1,2,3,4);
+	}
+}
+
+o/p:
+var arg method
+var arg method
+var arg method
+
+class Arith
+{
+	
+	void show(int ...x)
+	{
+	  System.out.println("var arg method ");
+	}
+	void show(int a)
+	{
+		System.out.println("normal "+a);
+	}
+   
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  ar.show(10);
+	  ar.show(10,20);
+	  ar.show(1,2,3,4);
+	  int arr[]={1,2,4,5};
+	  ar.show(arr);
+	}
+}
+
+o/p:
+normal 10
+var arg method
+var arg method
+var arg method
+
+
+
+class Arith
+{
+	
+  
+	void show(Object ...x)
+	{
+	  System.out.println("var arg method ");
+	}
+	void show(int a)
+	{
+		System.out.println("normal "+a);
+	}
+   
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  ar.show(10);
+	  ar.show(10,20);
+	  ar.show(1,2.5,3,"hi");
+	  int arr[]={1,2,4,5};
+	  ar.show(arr);
+	}
+}
+
+o/p:
+
+normal 10
+var arg method
+var arg method
+var arg method
+
+class Arith
+{
+	
+  
+	void show(int ...x)  //int x[]
+	{
+	   int i;
+	   for(i=0;i<x.length;i++)
+	   {
+	   	 System.out.println(x[i]);
+	   }
+	   System.out.println();
+	}
+
+   
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  ar.show(10);
+	 ar.show(10,20);
+	  ar.show(1,2,3,4);
+	  int arr[]={1,2,4,5};
+	  ar.show(arr);
+	}
+}
+
+
+o/p:
+
+
+
+10
+
+10
+20
+
+1
+2
+3
+4
+
+1
+2
+4
+5
+
+	void show(int ...x,String ...y)  //int x[]
+	{
+
+	}
+	error
+	void show(int ...x,int y)  //int x[]
+	{
+
+	}
+   error
+
+class Arith
+{
+	
+  
+	void show(int y,int ...x)  //int x[]
+	{
+	   int i;
+	   for(i=0;i<x.length;i++)
+	   {
+	   	 System.out.println(x[i]);
+	   }
+	   System.out.println();
+	}
+
+   
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  ar.show(10);
+	 ar.show(10,20);
+	  ar.show(1,2,3,4);
+	  int arr[]={1,2,4,5};
+	  ar.show(5,arr);
+	}
+}
+
+
+o/p:
+
+20
+
+2
+3
+4
+
+1
+2
+4
+5
+
+
+
+
+
+class Arith
+{
+	
+  
+	void show(Object ...x)  //int x[]
+	{
+	   int i;
+	   for(i=0;i<x.length;i++)
+	   {
+	   	 System.out.println(x[i]);
+	   }
+	   System.out.println();
+	}
+
+   
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Arith ar=new Arith();
+	  ar.show(10,20,"hi","bye",true);
+	}
+}
+
+o/p:
+10
+20
+hi
+bye
+true
+
+
+
+class Test
+{
+	static void sop(Object x)
+	{
+		System.out.println(x);
+	}
+	public static void main(String arg[])
+	{
+	 sop(10);
+	 sop(12.34);
+	 sop(true);
+	 sop("enter a no ");
+	}
+}
+
+o/p:
+10
+12.34
+true
+enter a no
+
+
+
+
+
+
+
+constructor overloading
+________________________
+Constructor Overloading in Java means having more than one constructor in a class with different parameter lists (number, type, or order of parameters). Java differentiates constructors by their signature (name is same, but parameters are different).
+
+class Student {
+    String name;
+    int roll;
+    double mark;
+
+    // Default constructor
+    Student() {
+        name = "Unknown";
+        roll = 0;
+        mark = 0.0;
+    }
+
+    // Constructor with 1 parameter
+    Student(String name) {
+        this.name = name;
+        this.roll = 0;
+        this.mark = 0.0;
+    }
+
+    // Constructor with 2 parameters
+    Student(String name, int roll) {
+        this.name = name;
+        this.roll = roll;
+        this.mark = 0.0;
+    }
+
+    // Constructor with 3 parameters
+    Student(String name, int roll, double mark) {
+        this.name = name;
+        this.roll = roll;
+        this.mark = mark;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Roll: " + roll + ", Mark: " + mark);
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        Student s1 = new Student();                          // Calls default constructor
+        Student s2 = new Student("Alice");                   // 1-arg constructor
+        Student s3 = new Student("Bob", 101);                // 2-arg constructor
+        Student s4 = new Student("Charlie", 102, 87.5);      // 3-arg constructor
+
+        s1.display();
+        s2.display();
+        s3.display();
+        s4.display();
+    }
+}
+
+
+o/p:
+Name: Unknown, Roll: 0, Mark: 0.0
+Name: Alice, Roll: 0, Mark: 0.0
+Name: Bob, Roll: 101, Mark: 0.0
+Name: Charlie, Roll: 102, Mark: 87.5
+
+
+Rules for Constructor Overloading
+Constructors must have the same name as the class.
+
+They must differ by the number or type of parameters.
+
+Java calls the correct constructor based on the arguments passed.
+
+
+
+
+
+operator overloading
+_________________
+Operator Overloading means giving additional meaning to operators (like +, -, *, etc.) when they are applied to user-defined types (like objects). This feature is common in languages like C++, but Java does NOT support operator overloading, with one exception: the + operator for string concatenation
+
+public class Test {
+    public static void main(String[] args) {
+        String s1 = "Hello ";
+        String s2 = "World";
+        String result = s1 + s2;
+        System.out.println(result); // Output: Hello World
+    }
+}
+
+
+Alternative: Use Methods Instead of Operator Overloading
+Example: Complex Number Addition using Method
+
+class Complex {
+    int real, imag;
+
+    Complex(int r, int i) {
+        real = r;
+        imag = i;
+    }
+
+    Complex add(Complex c) {
+        return new Complex(this.real + c.real, this.imag + c.imag);
+    }
+
+    void display() {
+        System.out.println(real + " + " + imag + "i");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Complex c1 = new Complex(3, 2);
+        Complex c2 = new Complex(1, 7);
+        Complex c3 = c1.add(c2);
+        c3.display();  // Output: 4 + 9i
+    }
+}
+
+
+
+
+
+
+
+
+
+
+run time // late binding //dynamic binding //  overridding
+_____________________
+
+class Parent
+{
+	void property()
+	{
+	    System.out.println("land+money+car");
+	}
+
+	void marry()
+	{
+		System.out.println("rita");
+	}
+}
+class Child extends Parent
+{
+		
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	    Child c=new Child();
+	    c.property();
+	    c.marry();
+	}
+}
+
+o/p:
+land+money+car
+rita
+
+overridding:
+child not statify parent method implementaion again redefined that method in child
+class same name same signatute that is known as overriding .
+
+class Parent
+{
+	void property()
+	{
+	    System.out.println("land+money+car");
+	}
+	//overridden
+	void marry()
+	{
+		System.out.println("rita");
+	}
+}
+class Child extends Parent
+{
+	//overridding
+	void marry()
+	{
+		System.out.println("gita");
+	}
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	    Child c=new Child();
+	    c.property();
+	    c.marry();
+	}
+}
+o/p:
+land+money+car
+gita
+
+
+
+
+
+
+casting 
+______
+class P
+{
+	void f1()
+	{
+        sop("P f1");
+	}
+	void f3()
+	{
+			sop("P f3");
+	}
+}
+class C extends P
+{
+	void f2()
+	{
+	     sop("C f2");
+	}
+	       //overriding method
+			void f1()
+			{
+		        sop("C f1");
+			}
+	
+}
+
+parent refence hold parent object.it can acess only parent data method .
+not acess child data and method.
+P  ob=new P();
+ob.f1();  //p f1
+ob.f2(); // error
+ob.f3(); //correct
+
+
+
+
+child refence hold child object.it can acess both parent data ,method and child data ,method.
+C ob=new C();
+ob.f1();  //C f1
+ob.f2(); // C f2
+ob.f3(); //P f3
+
+
+parent refence hold child object (upcasting//     //).it can acess only parent data and method that are inheritance child class and it acess overidding  method. not acess child other method and data.
+P  ob=new C();  //upcasting //widening 
+ob.f1();  //C f1
+ob.f2(); // error
+ob.f3(); //P f3
+
+When the reference variable of superclass refers to the object of subclass, it is known as upcasting in Java. In other words, when the subclass object type is converted into the superclass type, this type of conversion is called upcasting. It is also called widening in Java.
+
+
+
+child refernce never hold parent object .
+
+C ob=new P(); // erorr
+
+downcasting
+_____
+
+without upcasting there is no downcasting
+
+
+P  ob=new C();  //upcasting //widening 
+
+C obj=(C)ob; //downcasting//narrwing 
+obj.f1();  //C f1
+obj.f2(); // C f2
+ob.f3(); //P f3
+
+
+
+
+
+
+class A
+{
+	int x;
+	A(int x)
+	{
+      this.x=x;
+	}
+	void show()
+	{
+		System.out.println(x);
+	}
+}
+class B extends A 
+{
+	int y;
+	B(int x,int y)
+	{
+
+		super(x);
+		System.out.println(y);
+      this.y=y;
+	}
+	void disp()
+	{
+		System.out.println("in disp"+x);
+		System.out.println("i disp" +y);
+	}
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+		A ob=new B(10,20);//upcasting
+		ob.show();
+		//ob.disp(); error
+	//B obj=(B)ob;
+	//obj.disp();
+	//obj.show();
+	}
+}
+
+o/p:
+20
+10
+
+instanceof 
+______
+
+it is a operator .
+
+class A
+{
+
+}
+class B extends A 
+{
+	
+}
+class C extends B
+{
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+		A ob=new B();
+		System.out.println(ob instanceof B);
+
+		System.out.println(ob instanceof A);
+		System.out.println(ob instanceof Object);
+		System.out.println(ob instanceof C);
+}
+}
+o/p:
+true
+true
+true
+false
+
+
+class A
+{
+
+}
+class B 
+{
+	
+}
+class C 
+{
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+		Object ob=new B();
+		Object obj=new A();
+		A obj1=new A();
+		System.out.println(obj1 instanceof A);
+		//System.out.println(obj1 instanceof B); error
+		
+}
+}
+o/p:
+true

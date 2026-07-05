@@ -1,0 +1,1061 @@
+final
+__________
+it is a modifier.
+it is used to fix the value or adddess.
+try change provide error
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   int a=10;
+	   int b=20;
+	   a=b;
+	   System.out.println(a+" "+b);
+	}
+}
+
+o/P:
+10 20
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   final int a=10;
+	   int b=20;
+	  // a=b;// error
+	   System.out.println(a+" "+b);
+	}
+}
+
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Test t1=new Test();
+	   Test t2=new Test();
+	   t1=t2;
+	}
+}
+
+
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	  final Test t1=new Test();  //  t1 alway point that object
+	   Test t2=new Test();
+	  // t1=t2; error
+	}
+}
+
+
+
+this 
+____________
+In Java, the keyword this is a internally reference variable that refers to the current object of the class.
+ It is commonly used in constructors, methods, and setters to resolve ambiguity between instance variables and parameters or to pass the current object.
+
+
+
+Whenever you call a non-static method using an object reference, Java automatically passes the reference of the calling object to the method. This reference is received internally by the special keyword this, which is final and implicitly passed.
+
+
+ Explanation:
+Non-static methods belong to an instance (object).
+
+When you call a non-static method using an object (obj.method()), Java internally passes the reference obj as an invisible argument.
+
+Inside the method, this reference is accessible via the this keyword.
+
+this is final — it always points to the current object and cannot be reassigned
+
+
+class Demo {
+    int x = 10;
+
+    void show() {
+        System.out.println(this);       // prints current object reference
+        System.out.println(this.x);     // accesses instance variable
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Demo d = new Demo();
+        d.show();  // internally becomes: show(d)
+    }
+}
+
+
+
+class Demo
+{
+     int a,b;
+     Demo(int x,int y)
+     {
+     	a=x;
+     	b=y;
+     }
+     void show() //void show(final Demo this)
+     {
+        System.out.println(this);
+        System.out.println(this.a+"  "+this.b); // 10 20
+
+        System.out.println(a+"  "+b); //internally this.a    10 20  
+        a=30;
+        b=40;
+       // this=new Demo(5,6); error
+     }	
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo(10,20);
+            System.out.println(ob);
+            System.out.println(ob.a+"  "+ob.b);// 10 20
+            ob.show(); //internally ob.show(ob);
+            System.out.println(ob.a+" "+ob.b);
+
+
+	}
+}
+
+
+o/p:
+Demo@2f92e0f4
+10  20
+Demo@2f92e0f4
+10  20
+10  20
+30 40
+
+
+Why this is final?
+Because:
+
+Java ensures object identity — this should always point to the actual calling object.
+
+Allowing this to be reassigned would break object consistency and behavior.
+
+Trying to reassign this like this:
+
+
+
+this = new Demo(4,5);  // ❌ Error: cannot assign a value to final variable 'this'
+
+
+
+
+this refer to cureent object.
+___________________________
+
+class Demo
+{
+     int a,b;
+     Demo(int x,int y)
+     {
+       System.out.println("constructor "+this);
+     	a=x; //this.a=a;
+     	b=y;
+     }
+    
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo(10,20);
+            System.out.println("main method "+ob);
+            System.out.println(ob.a+" "+ob.b);
+
+	}
+}
+
+
+o/p:
+constructor Demo@85ede7b
+main method Demo@85ede7b
+10 20
+
+
+
+
+1. Instance vs Local Variables (No Conflict)
+class Demo {
+    int a, b; // instance variables
+
+    Demo(int x, int y) { // parameter names are different
+        a = x;            // same as this.a = x;
+        this.b = y;
+    }
+}
+🟢 Output: 10 20
+
+✔ No conflict between variable names.
+
+
+class Demo
+{
+     int a,b; //instance variable a,b 
+     Demo(int x,int y)//formal variable as  local varaible x,y
+     {
+        a=x; //interally this.a=x;
+        this.b=y;
+     }
+    
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo(10,20);
+            
+            System.out.println(ob.a+" "+ob.b);
+
+	}
+}
+
+o/p:
+10 20
+
+
+whenever local and instnace variable name as same  .
+  what is problem   instance variable not acess inside that method.
+
+class Demo
+{
+     int a,b; //instance variable a,b 
+     Demo(int a,int b)//formal variable as  local varaible a,b
+     {
+       a=a;
+       b=b;
+     }
+    
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo(10,20);
+            
+            System.out.println(ob.a+" "+ob.b);
+
+	}
+}
+
+
+o/p:
+0 0
+
+
+
+
+❌ 2. Instance vs Local Variables (Name Conflict)
+class Demo {
+    int a, b;  //instance variable 
+
+    Demo(int a, int b) {
+        a = a;   // assigns local 'a' to local 'a'
+        b = b;   // assigns local 'b' to local 'b'
+    }
+}
+🔴 Output: 0 0
+
+you acess inside that method compulsory we write this keyword.
+this refer to instance variable.
+
+this is used name conflict between local and instance variable.
+
+
+
+class Demo
+{
+     int a,b; //instance variable a,b 
+     Demo(int a,int b)//formal variable as  local varaible a,b
+     {
+       this.a=a; 
+       this.b=b;
+     }
+    
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo(10,20);
+            
+            System.out.println(ob.a+" "+ob.b);
+
+	}
+}
+
+
+o/p:
+10 20
+
+
+
+class Demo
+{
+     int a,b; //instance variable a,b 
+     Demo()//  local varaible a,b
+     {
+     	int a=10; // local variable
+     	int b=20;
+       a=30;
+       b=40;
+     }
+    
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo();
+            
+            System.out.println(ob.a+" "+ob.b);
+
+	}
+
+
+	}
+o/p:
+0 0
+
+
+class Demo
+{
+     int a,b; //instance variable a,b 
+     Demo()//  local varaible a,b
+     {
+     	int a=10; // local variable
+     	int b=20;
+       this.a=a;
+       this.b=b;
+
+     }
+    
+}
+class Test
+{	
+	public static void main(String arg[])
+	{
+            Demo ob=new Demo();
+            
+            System.out.println(ob.a+" "+ob.b);
+
+	}
+}
+
+o/p:
+10 20
+
+
+
+
+Key Takeaways
+this refers to current object.
+
+Used to access instance variables inside methods/constructors.
+
+Needed when parameter or local variable names match instance variables.
+
+Without this, instance variables can be shadowed (ignored) by local variables.
+
+
+
+
+
+passing this in argumnet
+__________________________
+To pass the current object as an argument
+class Student {
+    void display(Student s) {
+        System.out.println("Display called");
+    }
+
+    void call() {
+        display(this);  // passes current object as argument
+    }
+    public static void main(String arg[])
+    {
+        Studnet s=new Student();
+        s.call();
+    }
+}
+
+ return the current object or this return 
+ ______________________________________________
+Used for method chaining (fluent interface).
+
+class Student {
+    String name;
+
+    Student setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+       // new Student().setName("Jitendra").display();  valid
+
+       /*
+       Student s=new Student();
+      Student s1= s.setName("jitendra");
+      System.out.println(s+"  "+s1);
+      s.display();
+      s1.display();
+      */
+    	  Student s=new Student();
+    	  s.setName("jitendra").display();
+
+    }
+}
+
+
+o/p:
+Name: jitendra
+
+
+
+
+
+
+
+
+import java.util.*;
+class Complex
+{
+	
+	private int r,i;
+	Complex(int r,int i)
+	{
+		this.r=r;
+		this.i=i;
+	}
+	 void add(Complex c1,Complex c2) //internally add(Complex final this,Complex c1,Complex c2)
+	{
+		r=c1.r+c2.r; //this.r=c1.r+c2.r;
+            this.i=c1.i+c2.i;
+            
+	}
+	void show()
+	{
+	     System.out.println(r+"+"+i+"i");	
+	}
+
+}
+
+class Test
+{
+	
+	public static void main(String arg[])
+	{
+
+	    Complex c1=new Complex(2,3);
+	     Complex c2=new Complex(4,5);
+            Complex c3=new Complex(0,0);
+          // c3=c1+c2;  error   userdefined datatype add not possible   primtive(int,float,double) add possible 
+           c3.add(c1,c2); //internally  c3.add(c3,c1,c2);
+            c1.show();
+             c2.show();
+              c3.show();
+          
+
+	}
+}
+
+
+o/p:
+
+2+3i
+4+5i
+6+8i
+
+
+
+
+
+import java.util.*;
+class Complex
+{
+	
+	private int r,i;
+	Complex(int r,int i)
+	{
+		this.r=r;
+		this.i=i;
+	}
+	 Complex add(Complex c2) //internally Complex add(Complex final this,Complex c2)
+	{
+		Complex c3=new Complex(0,0);
+		c3.r=this.r+c2.r; //this.r=c1.r+c2.r;
+             c3.i=this.i+c2.i;
+             return c3;
+
+	}
+	void show()
+	{
+	     System.out.println(r+"+"+i+"i");	
+	}
+
+}
+
+class Test
+{
+	
+	public static void main(String arg[])
+	{
+
+	    Complex c1=new Complex(2,3);
+	     Complex c2=new Complex(4,5);
+            Complex c3=c1.add(c2);
+            c1.show();
+             c2.show();
+              c3.show();
+          
+
+	}
+}
+
+
+o/p:
+2+3i
+4+5i
+6+8i
+
+
+
+
+
+
+
+
+
+import java.util.*;
+class Time
+{
+	int h,m,s;
+	Time(int a,int b,int c)
+	{
+		h=a;
+		m=b;
+		s=c;
+	}
+	 Time add(Time t2)
+	{
+		Time t3=new Time(0,0,0);
+		t3.h=this.h+t2.h;
+		t3.m=this.m+t2.m;
+		t3.s=this.s+t2.s;
+		if(t3.s>=60)
+		{
+			t3.s=t3.s%60;
+			t3.m=t3.m+1;
+
+		}
+		if(t3.m>=60)
+		{
+			t3.m=t3.m%60;
+			t3.h=t3.h+1;
+		}
+		if(t3.h>=12)
+		{
+			t3.h=t3.h/12;
+
+		}
+             return t3;
+	}
+	void show()
+	{
+		System.out.println(h+"."+m+"."+s);
+	}
+
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+
+	   Time t1=new Time(3,45,23);
+
+	   Time t2=new Time(4,15,45);
+	   Time t3=t1.add(t2);
+	   t1.show();
+	   t2.show();
+	   t3.show();
+
+
+	} 
+}
+
+
+o/p:
+3.45.23
+4.15.45
+8.1.8
+
+
+
+
+
+setter and getter method 
+__________________________
+class Student
+{
+	String name;
+	int rollno;
+	double mark;
+
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Student s=new Student();
+	   s.name="muna";
+	   s.rollno=1;
+	   s.mark=90.50;
+	   System.out.println("my name="+s.name);
+	    System.out.println("my rollno="+s.rollno);
+	     System.out.println("my mark="+s.mark);
+
+
+	} 
+}
+
+o/p:
+my name=muna
+my rollno=1
+my mark=90.5
+
+
+class Student
+{
+	private String name;
+	private int rollno;
+	private double mark;
+	
+
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Student s=new Student();
+	   s.name="muna";
+	   s.rollno=1;
+	   s.mark=90.50;
+	   System.out.println("my name="+s.name);
+	    System.out.println("my rollno="+s.rollno);
+	     System.out.println("my mark="+s.mark);
+
+
+	} 
+}
+
+// error
+private not acess outside class.
+
+
+
+
+
+
+class Student
+{
+	private String name;
+	private int rollno;
+	private double mark;
+	Student(String name,int rollno,double mark)
+	{
+		this.name=name;
+		this.rollno=rollno;
+		this.mark=mark;
+	}
+	void display()
+	{
+           System.out.println("my name="+name);  //this.name 
+	    System.out.println("my rollno="+rollno);
+	     System.out.println("my mark="+mark);
+	}
+
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Student s=new Student("muna",1,90.50);
+	  s.display();
+	   
+
+
+	} 
+}
+
+
+
+o/p:
+my name=muna
+my rollno=1
+my mark=90.5
+
+
+
+class Student
+{
+	private String name;
+	private int rollno;
+	private double mark;
+	Student(String name,int rollno,double mark)
+	{
+		this.name=name;
+		this.rollno=rollno;
+		this.mark=mark;
+	}
+	void display()
+	{
+           System.out.println("my name="+name);  //this.name 
+	    System.out.println("my rollno="+rollno);
+	     System.out.println("my mark="+mark);
+	}
+	void update(String name,int rollno,double mark)
+	{
+		 this.name=name;
+		 this.rollno=rollno;
+		 this.mark=mark;
+	}
+
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Student s=new Student("muna",1,90.50);
+	  s.display();
+	  s.update("muna das",2,91.50);
+	  s.display();
+
+
+	} 
+}
+
+o/p:
+my name=muna
+my rollno=1
+my mark=90.5
+my name=muna das
+my rollno=2
+my mark=91.5
+
+
+
+
+setter and gettermethod
+_________________________
+In Java, a POJO (Plain Old Java Object) is a simple class used to encapsulate data. It typically includes private fields with public setter and getter methods to access or modify them.
+
+
+ Setter (Mutator) Method
+Purpose: To set or modify the value of a private field.
+
+Synonyms: Setter = Mutator
+
+Naming Convention: set<FieldName>()
+
+
+Getter (Accessor) Method
+Purpose: To access or retrieve the value of a private field.
+
+Synonyms: Getter = Accessor
+
+Naming Convention: get<FieldName>()
+
+class classname
+{
+	private datatype variablename;
+
+	void setVariablename(datatype variablename) //setetr method
+	{
+	     this.variablename=variablename;
+	}
+	returntype getVariabkename() //getetrmethod
+	{
+	   return this.variablename;
+	}
+}
+
+class Student
+{
+	private String name;
+	void setName(String name)
+	{
+	   this.name=name;
+	}
+	String  getName()
+	{
+	  return this.name;
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Student
+{
+	private String name;
+	private int rollno;
+	private double mark;
+	Student(String name,int rollno,double mark)
+	{
+		this.name=name;
+		this.rollno=rollno;
+		this.mark=mark;
+	}
+	void display()
+	{
+           System.out.println("my name="+name);  //this.name 
+	    System.out.println("my rollno="+rollno);
+	     System.out.println("my mark="+mark);
+	}
+	void update(String name,int rollno,double mark)
+	{
+		 this.name=name;
+		 this.rollno=rollno;
+		 this.mark=mark;
+	}
+	void setName(String name)
+	{
+	   this.name=name;
+	}
+	String  getName()
+	{
+	  return this.name;
+	}
+	void setRollno(int rollno)
+	{
+		this.rollno=rollno;
+	}
+	int getRollno()
+	{
+		return this.rollno;
+	}
+	void setMark(double mark)
+	{
+		this.mark=mark;
+	}
+	double getMark()
+	{
+		return this.mark;
+	}
+
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Student s=new Student("muna",1,90.50);
+	  s.display();
+	  s.update("muna das",2,91.50);
+	  s.display();
+	  s.setMark(95.00);
+	  System.out.println("update mark ="+s.getMark());
+
+
+	} 
+}
+
+o/p:
+my name=muna
+my rollno=1
+my mark=90.5
+my name=muna
+my rollno=1
+my mark=95.0
+
+
+class BankAccount {
+    private String accountHolderName;
+    private int accountNumber;
+    private double balance;
+
+    // Constructor
+    BankAccount(String accountHolderName, int accountNumber, double balance) {
+        this.accountHolderName = accountHolderName;
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    // Display method
+    void display() {
+        System.out.println("Account Holder: " + accountHolderName);
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Balance: ₹" + balance);
+    }
+
+    // Update all details
+    void update(String name, int number, double balance) {
+        this.accountHolderName = name;
+        this.accountNumber = number;
+        this.balance = balance;
+    }
+
+    // Setters
+    void setAccountHolderName(String name) {
+        this.accountHolderName = name;
+    }
+
+    void setAccountNumber(int number) {
+        this.accountNumber = number;
+    }
+
+    void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    // Getters
+    String getAccountHolderName() {
+        return this.accountHolderName;
+    }
+
+    int getAccountNumber() {
+        return this.accountNumber;
+    }
+
+    double getBalance() {
+        return this.balance;
+    }
+
+    // Deposit method
+    void deposit(double amount) {
+        if (amount > 0) {
+            this.balance += amount;
+            System.out.println("₹" + amount + " deposited.");
+        } else {
+            System.out.println("Invalid deposit amount.");
+        }
+    }
+
+    // Withdraw method
+    void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            this.balance -= amount;
+            System.out.println("₹" + amount + " withdrawn.");
+        } else {
+            System.out.println("Insufficient balance or invalid amount.");
+        }
+    }
+}
+
+class TestBank {
+    public static void main(String[] args) {
+        BankAccount b1 = new BankAccount("Amit", 1001, 5000.00);
+        b1.display();
+
+        // Deposit ₹2000
+        b1.deposit(2000);
+        b1.display();
+
+        // Withdraw ₹1500
+        b1.withdraw(1500);
+        b1.display();
+
+        // Use setter to change name
+        b1.setAccountHolderName("Amit Kumar");
+        System.out.println("Updated Name: " + b1.getAccountHolderName());
+    }
+}
+
+
+
+
+__________________________________
+what  is class
+what is object
+
+what is encapsulation
+what is constructor
+how many type of constructor
+differnce between instance and class variable
+differnce between instance and class method
+what is constructoroverloading
+what is constructor chaining
+what is this 
+whis is this()
+what is this(argument)
+
+what is static and non static block
+
+what is setter and getter method
+
+
+
+
+copy constructor
+_________________
+copy constructor not avliable in java we create explictly .
+class Student
+{
+	private String name;
+	private int rollno;
+	private double mark;
+	Student(String name,int rollno,double mark)
+	{
+		this.name=name;
+		this.rollno=rollno;
+		this.mark=mark;
+	}
+	Student(Student s) //copy constructor
+	{
+		this.name=s.name;
+		this.rollno=s.rollno;
+		this.mark=s.mark;
+	}
+	void display()
+	{
+           System.out.println("my name="+name);  //this.name 
+	    System.out.println("my rollno="+rollno);
+	     System.out.println("my mark="+mark);
+	}
+	
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   Student s=new Student("muna",1,90.50);
+	   Student s1=new Student(s); //copy 
+	   s.display()
+	   s1.display();
+
+
+
+	} 
+}

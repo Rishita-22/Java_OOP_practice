@@ -1,0 +1,896 @@
+Method class or function
+
+modifier
+_________________
+public
+protected
+default
+private
+
+
+final
+synchronized
+static
+voliatile
+transient
+abstract 
+nativ
+
+public abstract class Shape {
+    protected final double PI = 3.14;
+    private transient String tempData;
+
+    public abstract void draw();
+
+    public synchronized void update() {
+        // synchronized block
+    }
+
+    public static void info() {
+        System.out.println("Static method");
+    }
+
+    public native void callNative(); // implemented in C/C++
+}
+
+
+
+
+class MyThread extends Thread {
+    volatile boolean running = true;
+
+    public void run() {
+        while (running) {
+            // do something
+        }
+        System.out.println("Thread stopped.");
+    }
+
+    public void stopRunning() {
+        running = false;
+    }
+}
+
+
+
+
+
+
+
+Method  or  function in c
+_____________________________
+How to define method 
+___________________________
+
+
+modifier  modifier  returntype methodname(formal argument or parameter)
+{
+	
+
+	logic   
+}
+
+example
+_______________
+public static void main(String arg[])
+{
+	
+}
+
+
+ modifier  returntype methodname(formal argument or parameter)
+{
+	
+
+	logic   
+}
+example:
+
+static void show(int x)
+{
+	
+}
+
+
+returntype methodname(formal argument or parameter)
+{
+	
+
+	logic   
+}
+
+
+void disp(int x,int y)
+{
+	logic
+}
+
+
+
+returntype
+__________
+void
+int
+float
+ double
+ String
+ boolean
+ ....
+ ....
+ Scanner
+
+
+
+
+
+
+
+
+How to call method
+___________________
+
+methodname(actual argument);
+
+
+show(10);
+
+
+
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+	    System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+	    System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+	}
+}
+
+
+above program three repeated continously thn choose loop
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   int i;
+	   for(i=1;i<=3;i++)
+	   {
+		   System.out.println("A");
+		   System.out.println("B");
+		   System.out.println("C");
+	    
+	   }
+	}
+}
+
+
+
+
+
+class Test
+{
+	public static void main(String arg[])
+	{
+	   System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+	   System.out.println("D")
+	    System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+	   System.out.println("E");
+	    System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+	   System.out.println("F");
+	}
+}
+some statement repeated after some time then choose method
+
+class Test
+{
+    static void show()
+    {
+          System.out.println("A");
+	   System.out.println("B");
+	   System.out.println("C");
+
+    }
+	public static void main(String arg[])
+	{
+	  show();
+	   System.out.println("D")
+	   show();
+	   System.out.println("E");
+	   show();
+	   System.out.println("F");
+	}
+}
+
+benfits
+____________
+
+time save
+debugging
+program length small
+easy undestand
+reuseablity
+
+
+method
+_____________
+it is a self contained block
+it perform tak
+
+2 types of methdod
+__________________
+(1)predefiend method (java developer created )
+_______________
+nextInt()
+println()
+
+(2)userdefine method 
+that name must be valid identifier
+
+
+
+Method  or  function in c
+_____________________________
+How to define method 
+___________________________
+
+
+modifier  modifier  returntype methodname(formal argument or parameter)
+{
+	
+
+	logic   
+}
+
+example
+_______________
+public static void main(String arg[])
+{
+	
+}
+
+
+ modifier  returntype methodname(formal argument or parameter)
+{
+	
+
+	logic   
+}
+example:
+
+static void show(int x)
+{
+	
+}
+
+
+returntype methodname(formal argument or parameter)
+{
+	
+
+	logic   
+}
+
+
+void disp(int x,int y)
+{
+	logic
+}
+
+
+
+returntype
+__________
+void
+int
+float
+ double
+ String
+ boolean
+ ....
+ ....
+ Scanner
+
+
+
+
+
+
+
+
+How to call method
+___________________
+
+methodname(actual argument);
+
+
+show(10);
+
+
+
+we can write method program 4 way
+___________________________________
+(1)no return value no argument
+(2)no return value with argument
+(3)return value with no argument
+(4)return value with argument
+
+
+//wap take two no from keyboad add it without method
+import java.util.Scanner;
+class Test
+{
+	public static void main(String arg[])
+	{
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter two nos");
+         int no1,no2,s;
+          no1=sc.nextInt();
+         no2=sc.nextInt();
+         s=no1+no2;
+         System.out.println("sum="+s);
+	}
+}
+
+
+o/p:
+enter two nos
+10
+20
+sum=30
+
+//wap take two no from keyboad add it  two times without method
+import java.util.Scanner;
+class Test
+{
+	public static void main(String arg[])
+	{
+	      int no1,no2,s;
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter two nos");
+        
+          no1=sc.nextInt();
+         no2=sc.nextInt();
+         s=no1+no2;
+         System.out.println("sum="+s);
+
+          System.out.println("enter two nos");
+        
+          no1=sc.nextInt();
+         no2=sc.nextInt();
+         s=no1+no2;
+         System.out.println("sum="+s);
+	}
+}
+
+o/p:
+enter two nos
+10
+20
+sum=30
+enter two nos
+30
+40
+sum=70
+
+slove these program using method no return no argument
+_________________________________________________________
+
+class Test
+{
+   static void add()
+   {
+          int no1,no2,s;
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter two nos");
+        
+          no1=sc.nextInt();
+         no2=sc.nextInt();
+         s=no1+no2;
+         System.out.println("sum="+s);
+         return ;
+   }
+	public static void main(String arg[])
+	{      
+	      add();
+	      add();
+
+	}
+}
+
+//evenodd         methodname   check()
+class Test
+{
+   static void check()
+   {
+          int no;
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter a number ");
+        
+          no=sc.nextInt();
+         if(no%2==0)
+         {
+           System.out.println("even number ");
+         }
+         else
+         {
+             System.out.println("odd number ");
+         }
+   }
+	public static void main(String arg[])
+	{      
+	     check();
+
+	}
+}
+
+simpleintrset   methodname  sical()
+
+
+import java.util.*;
+
+class Test 
+{
+    static void sical() 
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Principal, Rate, and Time:");
+
+        float p = sc.nextFloat();
+        float r = sc.nextFloat();
+        float t = sc.nextFloat();
+
+        float si = (p * r * t) / 100;
+        System.out.println("Simple Interest = " + si);
+    }
+
+    public static void main(String arg[]) 
+    {
+        sical();  
+    }
+}
+
+
+no return value with argument
+____________________________
+class Test
+{
+    static void show(int a,double b,String s )
+    {
+          System.out.println(a+" "+b+" "+c);
+    }
+	public static void main(String arg[])
+	{
+        int a=3;
+	    show(10,12.34,"hi"); //actual argument method call
+	    show(a,2.5+a,"bye");
+	}
+}
+
+o/p:
+10  12.34  hi
+3 5.5  bye
+
+class Test
+{
+    static void add(int no1,int no2 )
+    {
+          int s;
+          s=no1+no2;
+          System.out.println("sum="+s);
+    }
+	public static void main(String arg[])
+	{
+       add(10,20);
+	}
+}
+o/p:
+30
+
+import java.util.Scanner;
+class Test
+{
+    static void add(int no1,int no2 )
+    {
+          int s;
+          s=no1+no2;
+          System.out.println("sum="+s);
+    }
+	public static void main(String arg[])
+	{
+	   Scanner sc=new Scanner(System.in);
+	   System.out.println("enter two nos ");
+       add(sc.nextInt(),sc.nextInt());
+	}
+}
+
+
+or
+
+
+import java.util.Scanner;
+class Test
+{
+    static void add(int no1,int no2 ) //no1,no2 formal argument
+    {
+          int s;
+          s=no1+no2;
+          System.out.println("sum="+s);
+    }
+	public static void main(String arg[])
+	{
+	   Scanner sc=new Scanner(System.in);
+	   System.out.println("enter two nos ");
+	   int n1=sc.nextInt();
+	   int n2=sc.nextInt();
+       add(n1,n2);  //n1,n2 actual argument
+	} 
+}
+
+
+import java.util.Scanner;
+class Test
+{
+    static void add(int no1,int no2 ) //no1,no2 formal argument
+    {
+          int s;
+          s=no1+no2;
+          System.out.println("sum="+s);
+    }
+	public static void main(String arg[])
+	{
+	   Scanner sc=new Scanner(System.in);
+	   System.out.println("enter two nos ");
+	   int no1=sc.nextInt();
+	   int no2=sc.nextInt();
+       add(no1,no2);  //no1,no2 actual argument
+	} 
+}
+
+
+
+class Test
+{
+   static void check(int no)
+   {
+         
+         if(no%2==0)
+         {
+           System.out.println("even number ");
+         }
+         else
+         {
+             System.out.println("odd number ");
+         }
+   }
+	public static void main(String arg[])
+	{   
+
+	     int no;
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter a number ");
+        
+          no=sc.nextInt();   
+	     check(no);
+
+	}
+}
+
+
+
+import java.util.*;
+
+class Test 
+{
+    static void sical(float p,float r,flaot t) 
+    {
+
+        float si = (p * r * t) / 100;
+        System.out.println("Simple Interest = " + si);
+        return ;
+    }
+
+    public static void main(String arg[]) 
+    {
+         Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Principal, Rate, and Time:");
+
+        float p = sc.nextFloat();
+        float r = sc.nextFloat();
+        float t = sc.nextFloat();
+        sical(p,r,t);  
+    }
+}
+
+
+return value  with no argument
+______________________________
+
+return constant/expression/variable
+
+only return one;
+
+
+//wap method return integer value
+class Test
+{
+    static int show()
+    {
+       int a=10;
+       return a;
+    }
+	public static void main(String arg[])
+	{
+          //System.out.println(show());  
+          int res;
+          res=show();
+          System.out.println(res);
+	}
+}
+
+//wap method return real value
+class Test
+{
+    static double show()
+    {
+       double a=10.45;
+       return a+3;
+    }
+	public static void main(String arg[])
+	{
+          //System.out.println(show());  
+          double res;
+          res=show();
+          System.out.println(res);
+	}
+}
+
+
+//wap method return String value
+class Test
+{
+    static String show()
+    {
+       String a="hi";
+       return a;
+    }
+	public static void main(String arg[])
+	{
+         String res;
+          res=show();
+          System.out.println(res);
+	}
+}
+
+
+method return bollane value
+___________________________
+
+class Test
+{
+	static boolean show()
+	{
+		boolean b=3>2;
+		return b;
+	}
+	public static void main(String arg[])
+	{
+		boolean res=show();
+		System.out.println(res);
+	}
+}
+
+
+
+
+method return  char value
+______________________
+
+class Test
+{
+	static char show()
+	{
+		char ch='x';
+		return ch;
+	}
+	public static void main(String arg[])
+	{
+		char res=show();
+		System.out.println(res);
+	}
+}
+
+method return Scanner 
+
+import java.util.*;
+class Test
+{
+    static Scanner show()
+    {
+       Scanner sc=new Scanner(System.in);
+       return sc;
+    }
+	public static void main(String arg[])
+	{
+         Scanner sc=show();
+          System.out.println("enter a number ");
+          int no=sc.nextInt();
+          System.out.println(no);
+	}
+}
+
+
+
+//wap add two integer number using method return value no argument
+
+import java.util.Scanner;
+class Test
+{
+    static int  add()
+    {
+        Scanner sc=new Scanner(System.in);
+	   System.out.println("enter two nos ");
+	   int no1=sc.nextInt();
+	   int no2=sc.nextInt();
+          int s;
+          s=no1+no2;
+         return s;
+    }
+	public static void main(String arg[])
+	{
+       int s=add();
+       System.out.println("sum="+s);
+	} 
+}
+
+
+
+
+import java.util.*;
+class Test 
+{
+    static float sical() 
+    {
+          Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Principal, Rate, and Time:");
+        float p = sc.nextFloat();
+        float r = sc.nextFloat();
+        float t = sc.nextFloat();
+        float si = (p * r * t) / 100;
+        return si;
+    }
+    public static void main(String arg[]) 
+    {
+       
+        float si=sical();  
+        System.out.println("Simple Interest = " + si);
+    }
+}
+
+
+evenodd
+_____________
+
+class Test
+{
+   static boolean check()
+   {
+         
+          int no;
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter a number ");
+        
+          no=sc.nextInt();   
+        return no%2==0?true:false;
+   }
+	public static void main(String arg[])
+	{   
+
+	    
+	     if(check())
+         {
+           System.out.println("even number ");
+         }
+         else
+         {
+             System.out.println("odd number ");
+         }
+
+	}
+}
+
+
+
+
+return value with argument 
+________________________________
+
+import java.util.Scanner;
+class Test
+{
+    static int  add(int no1,int no2)
+    {
+       
+          int s;
+          s=no1+no2;
+         return s;
+    }
+	public static void main(String arg[])
+	{
+	    Scanner sc=new Scanner(System.in);
+	   System.out.println("enter two nos ");
+	   int no1=sc.nextInt();
+	   int no2=sc.nextInt();
+       int s=add(no1,no2);
+       System.out.println("sum="+s);
+	} 
+}
+
+
+
+
+import java.util.*;
+class Test 
+{
+    static float sical(float p,float r,flaot t) 
+    {
+         
+        float si = (p * r * t) / 100;
+        return si;
+    }
+    public static void main(String arg[]) 
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Principal, Rate, and Time:");
+        float p = sc.nextFloat();
+        float r = sc.nextFloat();
+        float t = sc.nextFloat();
+        float si=sical(p,r,t);  
+        System.out.println("Simple Interest = " + si);
+    }
+}
+
+
+evenodd
+_____________
+
+class Test
+{
+   static boolean check()
+   {
+         
+         
+        return no%2==0?true:false;
+   }
+	public static void main(String arg[])
+	{   
+
+	     int no;
+         Scanner sc=new Scanner(System.in);
+         System.out.println("enter a number ");
+        
+          no=sc.nextInt();   
+	     if(check(no))
+         {
+           System.out.println("even number ");
+         }
+         else
+         {
+             System.out.println("odd number ");
+         }
+
+	}
+}

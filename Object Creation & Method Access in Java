@@ -1,0 +1,335 @@
+class classname
+{
+    related data or properties 
+    related methods 
+    related blocks
+    constructor
+}
+
+how to create object
+________________________
+
+new classname(argument);   // nameless object
+
+classname objectreference;
+objectreference = new classname(argument);
+
+or
+classname objectreference = new classname(argument);
+
+
+based on static modifier methods are 2 types
+____________________________________________
+
+(1) static method
+(2) non static method
+
+class classname
+{
+    static returntype methodname(argument)   // static method
+    {
+    }
+
+    returntype methodname(argument)        // non static method
+    {
+    }
+}
+
+
+how to access static and non static method inside static method in same class
+_____________________________________________________________________________
+
+(1) access static method
+(a) directly
+(b) by classname
+(c) by object reference or by object
+
+(2) access non static method
+(a) by object reference or by object only
+
+
+class Test
+{
+    static void show()
+    {
+        System.out.println("static show method");
+    }
+
+    public static void main(String arg[])
+    {
+        show();               // directly
+        Test.show();          // by classname
+        Test t = new Test();
+        t.show();             // by object reference
+        new Test().show();    // by nameless object
+    }
+}
+
+o/p:
+static show method
+static show method
+static show method
+static show method
+
+
+
+static call non static method
+______________________________
+
+class Test
+{
+    void show()
+    {
+        System.out.println("non static show method");
+    }
+
+    public static void main(String arg[])
+    {
+        Test t = new Test();
+        t.show();
+        new Test().show();
+    }
+}
+
+o/p:
+non static show method
+non static show method
+
+
+
+how to access static and non static method inside non static method
+___________________________________________________________________
+
+(1) access static method
+(a) directly (better)
+(b) by classname
+(c) by object (not required)
+
+(2) access non static method
+(a) directly (better)
+(b) by object (extra object not required)
+
+
+class Test
+{
+    void f1()
+    {
+        System.out.println("f1 non static method");
+    }
+
+    static void f2()
+    {
+        System.out.println("f2 static method");
+    }
+
+    void show()
+    {
+        f2();           // direct
+        Test.f2();      // by classname
+        f1();           // direct
+    }
+
+    public static void main(String arg[])
+    {
+        Test t = new Test();
+        t.show();
+    }
+}
+
+o/p:
+f2 static method
+f2 static method
+f1 non static method
+
+
+
+how to access static method outside class in static method
+___________________________________________________________
+
+class A
+{
+    static void show()
+    {
+        System.out.println("static show method");
+    }
+}
+
+class Test
+{
+    public static void main(String arg[])
+    {
+        A.show();      // best way
+        A ob = new A();
+        ob.show();     // valid but not required
+    }
+}
+
+o/p:
+static show method
+static show method
+
+
+
+how to access non static method outside class
+_____________________________________________
+
+class A
+{
+    void show()
+    {
+        System.out.println("non static show method");
+    }
+}
+
+class Test
+{
+    public static void main(String arg[])
+    {
+        A ob = new A();
+        ob.show();
+    }
+}
+
+o/p:
+non static show method
+
+
+
+predefined class example Scanner
+_________________________________
+
+import java.util.Scanner;
+
+class Test
+{
+    public static void main(String arg[])
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("enter number");
+        int no = sc.nextInt();
+        System.out.println(no);
+    }
+}
+
+
+
+why OOPS needed
+_______________
+
+without oops:
+many variables created
+data overwritten
+program length increases
+
+solution → using class and object
+
+
+
+store student data using class
+______________________________
+
+class Student
+{
+    String name;
+    int rollno;
+    double mark;
+}
+
+class Test
+{
+    public static void main(String arg[])
+    {
+        Student s = new Student();
+        s.name = "muna";
+        s.rollno = 1;
+        s.mark = 90.5;
+
+        System.out.println(s.name);
+        System.out.println(s.rollno);
+        System.out.println(s.mark);
+    }
+}
+
+
+
+default values of instance variables
+____________________________________
+
+String → null
+int → 0
+double → 0.0
+boolean → false
+
+
+
+private variable cannot access outside class
+____________________________________________
+
+class Student
+{
+    private String name;
+    private int rollno;
+    private double mark;
+}
+
+
+
+solution using methods
+______________________
+
+class Student
+{
+    private String name;
+    private int rollno;
+    private double mark;
+
+    void set(String n, int r, double m)
+    {
+        name = n;
+        rollno = r;
+        mark = m;
+    }
+
+    void display()
+    {
+        System.out.println("name=" + name);
+        System.out.println("rollno=" + rollno);
+        System.out.println("mark=" + mark);
+    }
+}
+
+class Test
+{
+    public static void main(String arg[])
+    {
+        Student s1 = new Student();
+        s1.set("muna", 1, 90.5);
+
+        Student s2 = new Student();
+        s2.set("kuna", 2, 80.5);
+
+        s1.display();
+        s2.display();
+    }
+}
+
+
+
+ways to initialize data
+_______________________
+
+(1) using Scanner
+(2) using method argument
+(3) using constructor
+
+
+
+final key points
+_________________
+
+static → class level
+non static → object level
+static method cannot call non static directly
+object required for non static
+encapsulation → data + methods together
+private variables accessed using methods
